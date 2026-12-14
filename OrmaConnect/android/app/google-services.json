@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1089400677748",
+    "project_id": "ormaconnect-1f012",
+    "storage_bucket": "ormaconnect-1f012.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1089400677748:android:e530ca336ced5d9df2f821",
+        "android_client_info": {
+          "package_name": "com.ormaconnect.organa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnAVc9z3Ml20Leq29ACJ29NlxPEl7K4Lo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

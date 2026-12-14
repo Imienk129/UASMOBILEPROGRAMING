@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function isKetua() {
+      return isAuthenticated() && getUserData().role == 'ketua';
+    }
+    
+    function isPengurus() {
+      return isAuthenticated() && (getUserData().role == 'pengurus' || getUserData().role == 'ketua');
+    }
+    
+    function isActiveUser() {
+      return isAuthenticated() && getUserData().isActive == true;
+    }
+
+    // 1. Users collection
+    match /users/{userId} {
+      // Any authenticated active user can read members
+      allow read: if isAuthenticated();
+      
+      // Only Ketua can create or alter roles/active status
+      // Normal users can update only their own name, phone, position
+      allow create: if isKetua();
+      allow update: if isKetua() || (
+        isAuthenticated() && request.auth.uid == userId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isActive', 'uid', 'email'])
+      );
+      allow delete: if false; // Accounts should only be deactivated, not permanently deleted
+    }
+
+    // 2. Activities collection
+    match /activities/{activityId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isPengurus();
+    }
+
+    // 3. Tasks collection
+    match /tasks/{taskId} {
+      allow read: if isActiveUser();
+      allow create, delete: if isPengurus();
+      
+      // Ketua & Pengurus can update any field. 
+      // Anggota can ONLY update the 'status' and 'updatedAt' field of their own assigned tasks
+      allow update: if isPengurus() || (
+        isActiveUser() &&
+        resource.data.assignedTo == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+      );
+    }
+
+    // 4. Attendance Events
+    match /attendance_events/{eventId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isPengurus();
+    }
+
+    // 5. Attendance Records
+    match /attendance_records/{recordId} {
+      // User can read their own attendance, Pengurus can read all records
+      allow read: if isPengurus() || (isActiveUser() && resource.data.userId == request.auth.uid);
+      
+      // User can create record ONLY for themselves with composite doc id: {eventId}_{userId}
+      allow create: if isActiveUser() && 
+        request.resource.data.userId == request.auth.uid &&
+        recordId == request.resource.data.eventId + '_' + request.auth.uid;
+      allow update, delete: if isKetua();
+    }
+
+    // 6. Announcements collection
+    match /announcements/{announcementId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isPengurus();
+    }
+  }
+}
