@@ -1,0 +1,15 @@
+{
+  "name": "ormaconnect-benchmarks",
+  "version": "1.0.0",
+  "description": "Performance benchmarking and stress testing suite for OrmaConnect (Flutter + Firebase)",
+  "private": true,
+  "scripts": {
+    "bench:qr": "node scenario1_qr_attendance_stress.js",
+    "bench:sync": "node scenario2_realtime_sync.js",
+    "bench:all": "node scenario1_qr_attendance_stress.js && node scenario2_realtime_sync.js"
+  },
+  "dependencies": {
+    "firebase": "^11.0.0",
+    "firebase-admin": "^12.7.0"
+  }
+}

@@ -1,0 +1,9 @@
+scenario,metric,samples,min_ms,avg_ms,p50_ms,p95_ms,p99_ms,max_ms,success_rate_pct,extra_note
+3A_Crypto_Generate,SHA256+QR_Encode_ms,1000,0.021,0.0881,0.052,0.21,0.5575,3.989,100.0,""
+3A_Crypto_Validate,QR_Parse+HashMatch_ms,1000,0.008,0.028,0.02,0.067,0.1541,0.765,100.0,""
+3A_Crypto_Combined,FullCycle_ms,1000,0.029,0.1161,0.073,0.2812,0.8228,4.045,100.0,"Throughput=8617 ops/sec"
+3B_Riverpod_StreamProvider,EmitToWidgetRebuild_ms,50,2.952,4.0873,3.9185,5.4097,6.547,7.257,100.0,"120_items_stream_state_dispatch"
+3C_ListView_Activities_150,UI_FrameBuild_ms,31,14.978,39.4615,24.261,112.6155,304.5147,352.932,100.0,"EstMaxUI_FPS=25.3"
+3C_ListView_Tasks_150,UI_FrameBuild_ms,31,15.35,30.5156,26.166,41.0365,115.5938,146.027,100.0,"EstMaxUI_FPS=32.8"
+3C_ListView_Users_150,UI_FrameBuild_ms,31,29.179,49.4679,40.706,55.2195,221.8561,292.576,100.0,"EstMaxUI_FPS=20.2"
+3C_LoadingSkeleton_Anim,UI_FrameBuild_ms,61,2.613,6.9328,3.843,18.949,56.7574,59.215,100.0,"EstMaxUI_FPS=60.0"
